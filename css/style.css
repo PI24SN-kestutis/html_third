@@ -1,0 +1,113 @@
+/* Trečias praktinis darbas: Bootstrap tinklelis ir CSS Secrets technikos.
+   Bootstrap įkeliamas pirmas; čia aprašoma svetainės išvaizda. */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    /* CSS Secrets #41, p. 288–291: poraštė apačioje be fixed. */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+#layout-container { flex: 1; }
+#main-header {
+    background: #111;
+    color: #c5a059;
+    padding: 24px 16px;
+    border-bottom: 2px solid #c5a059;
+}
+.logo-container { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 900px; margin: auto; }
+.header-logo { width: 65px; height: auto; flex-shrink: 0; filter: drop-shadow(0 2px 4px #0008); }
+.header-text { min-width: 0; }
+.header-text h1 { margin: 0; font-size: 2.2rem; letter-spacing: 2px; }
+.subtitle { margin: 5px 0 0; font-style: italic; font-size: 1rem; color: #ccc; }
+nav { background: #242424; border-bottom: 1px solid #333; }
+.nav-menu { justify-content: center; gap: 8px; padding: 12px; }
+.nav-menu li a { display: block; min-height: 44px; padding: 10px 16px; border-radius: 4px; color: #fff; text-decoration: none; font-weight: bold; font-size: .9rem; text-transform: uppercase; }
+.nav-menu a:hover, .nav-menu a.active { color: #111; background: #c5a059; }
+.sidebar, .content-area { min-width: 0; overflow-wrap: anywhere; padding: 20px; background: #242424; border: 1px solid #3d3d3d; border-radius: 6px; }
+.content-area h2 { font-size: 1.6rem; margin-bottom: 16px; }
+.sidebar h3, .content-area h3 { font-size: 1.2rem; }
+.info-list, .styled-list { padding-left: 20px; }
+#layout-container .sidebar-box { color: #888; }
+.sidebar-box {
+    color: #c5a059 !important; /* Be !important laimėtų ID taisyklė. */
+    margin-top: 24px;
+    padding: 16px;
+    border-left: 4px solid #c5a059;
+    /* CSS Secrets #5, p. 40–49: įstrižos juostos be paveikslėlio. */
+    background: repeating-linear-gradient(45deg, #1b1610 0, #1b1610 10px, #292116 10px, #292116 20px);
+}
+.sidebar-box p { margin: 0; }
+.table-scroll { max-width: 100%; margin-top: 20px; }
+.data-table { --bs-table-bg: #242424; --bs-table-color: #e0e0e0; --bs-table-border-color: #444; --bs-table-hover-bg: #30291e; --bs-table-hover-color: #fff; min-width: 560px; margin-bottom: 0; }
+.data-table th, .data-table td { padding: 12px; border: 1px solid #444; }
+.data-table th { background: #2e2418; color: #c5a059; }
+.gallery-grid { margin-top: 4px; }
+.gallery-item { min-width: 0; overflow: hidden; background: #1a1a1a; border-color: #444; }
+.gallery-item img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.caption { margin: 0; padding: 12px; color: #c5a059; text-align: center; }
+.form-group { margin-bottom: 18px; }
+.form-group label, .label-heading { display: block; margin-bottom: 6px; font-weight: bold; }
+.form-control, .form-select { min-width: 0; min-height: 44px; font-family: inherit; }
+.radio-label, .checkbox-label { font-weight: normal !important; cursor: pointer; }
+.radio-label input, .checkbox-label input { accent-color: #c5a059; }
+.btn-submit, .btn-reset { min-height: 44px; padding: 12px 20px; margin-bottom: 8px; }
+/* CSS Secrets #14 taip pat pateikia prasmingą inherit pavyzdį žemiau. */
+.btn-submit { background: #c5a059; color: #111; font-weight: bold; }
+.btn-submit:hover { background: #ddba79; color: #111; }
+.btn-reset { background: #444; color: #fff; }
+.btn-reset:hover { background: #555; color: #fff; }
+.table-scroll:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #e7bd6d; outline-offset: 3px; }
+.duration-section { padding-top: 24px; border-top: 1px solid #444; }
+/* CSS Secrets #14, p. 114–117: 40 % sektorius su pusapskritimiu. */
+.duration-pie {
+    width: 140px;
+    height: 140px;
+    margin: auto;
+    border-radius: 50%;
+    background-color: #c5a059;
+    background-image: linear-gradient(to right, transparent 50%, #617b8c 0);
+}
+.duration-pie::before {
+    content: '';
+    display: block;
+    height: 100%;
+    margin-left: 50%;
+    border-radius: 0 100% 100% 0 / 50%;
+    background-color: inherit; /* Paveldi auksinę spalvą; pašalinus diagrama pasikeičia. */
+    transform-origin: left;
+    transform: rotate(.4turn); /* 0,4 × 360 = 144 laipsniai = 40 %. */
+}
+.chart-legend { list-style: none; padding: 0; }
+.chart-legend li { margin-bottom: 8px; }
+.legend-key { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 3px; }
+.hair-key { background: #c5a059; }
+.beard-key { background: #617b8c; }
+#main-footer { flex-shrink: 0; background: #0d0d0d; color: #aaa; text-align: center; padding: 24px 16px; border-top: 1px solid #333; }
+#main-footer p { margin: 0; }
+/* 1. Telefonas: mažiau nei 576 px. Bootstrap klasės be priesagos. */
+@media (max-width: 575.98px) {
+    .logo-container { flex-direction: column; gap: 12px; text-align: center; }
+    .header-text h1 { font-size: 1.6rem; }
+    .header-logo { width: 50px; }
+    .nav-menu { flex-direction: column; text-align: center; }
+    .sidebar, .content-area { padding: 16px; }
+    .btn-submit, .btn-reset { width: 100%; }
+}
+/* 2. Planšetė: nuo 576 px. Stulpelius valdo Bootstrap sm klasės. */
+@media (min-width: 576px) {
+    .content-area { padding: 24px; }
+}
+/* 3. Nešiojamas kompiuteris: nuo 992 px. Bootstrap lg klasės. */
+@media (min-width: 992px) {
+    .content-area { padding: 28px; }
+}
+/* 4. Didelis ekranas: nuo 1200 px. Bootstrap xl klasės. */
+@media (min-width: 1200px) {
+    .header-text h1 { font-size: 2.5rem; }
+    .gallery-item img { height: 210px; }
+}
