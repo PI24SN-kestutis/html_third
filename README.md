@@ -41,7 +41,7 @@ Galerijai užtenka vienos eilutės:
 Mėnesio pasiūlymo blokas turi įstrižas juostas, padarytas tik su gradientu, be paveikslėlio:
 
 ```css
-background: repeating-linear-gradient(45deg, #1b1610 0, #1b1610 10px, #292116 10px, #292116 20px);
+background: repeating-linear-gradient(45deg, #f6ebdd 0, #f6ebdd 10px, #ecdcc8 10px, #ecdcc8 20px);
 ```
 
 ### Skritulinė diagrama
@@ -51,8 +51,8 @@ Pagrindiniame puslapyje diagrama rodo, kiek laiko užima kirpimas (45 min.) ir b
 ```css
 .duration-pie {
     border-radius: 50%;
-    background-color: #c5a059;
-    background-image: linear-gradient(to right, transparent 50%, #617b8c 0);
+    background-color: #a0522d;
+    background-image: linear-gradient(to right, transparent 50%, #3f5e5a 0);
 }
 .duration-pie::before {
     background-color: inherit;
@@ -72,7 +72,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 
 ## Iš pirmo PD
 
-Liko `!important` pavyzdys: `#layout-container .sidebar-box` nustato pilką spalvą, bet `.sidebar-box { color: #c5a059 !important; }` ją permuša.
+Liko `!important` pavyzdys: `#layout-container .sidebar-box` nustato pilką spalvą, bet `.sidebar-box { color: #7a3d20 !important; }` ją permuša.
 
 ## Pastabos
 
