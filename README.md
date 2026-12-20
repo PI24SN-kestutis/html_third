@@ -1,81 +1,52 @@
-# Trečias praktinis darbas – „Aukso Barzda“ su Bootstrap
+# Trečias PD – „Aukso Barzda“ su Bootstrap
 
-Ši svetainės versija sukurta iš antro praktinio darbo. Ji išlaiko kirpyklos turinį ir tamsų aukso spalvos dizainą, bet išdėstymui naudoja CSS karkasą **Bootstrap 5.3.8**. Karkaso CSS failas įdėtas lokaliai į `css/vendor/bootstrap.min.css`, todėl puslapio pagrindinės funkcijos nepriklauso nuo interneto ryšio.
+Šiam darbui paėmiau antro PD kirpyklos svetainę ir perdariau išdėstymą su **Bootstrap 5.3.8**. Bootstrap CSS failas įdėtas į `css/vendor/`, todėl veikia ir be interneto. Savo stiliai yra `css/style.css`, jis prijungtas po Bootstrap, kad galėčiau perrašyti spalvas.
 
-## Paleidimas
+Paleidimas: atidaryti `index.html` naršyklėje.
 
-Naršyklėje atidarykite `index.html`. JavaScript ir papildomų paketų nereikia.
+## Kas naudota iš Bootstrap
 
-## Naudotas CSS karkasas
+- tinklelis: `container`, `row`, `col-12`, `col-lg-*`, `col-xl-*`
+- meniu: `nav`, `nav-pills`
+- galerija: `row-cols-*`, `card`
+- kainoraštis: `table`, `table-hover`, `table-responsive`
+- forma: `form-control`, `form-select`, `btn`
 
-Bootstrap prijungiamas prieš nuosavą stilių failą, kad `css/style.css` galėtų pakeisti karkaso spalvas ir išvaizdą:
-
-```html
-<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
-<link rel="stylesheet" href="css/style.css">
-```
-
-Naudoti Bootstrap komponentai ir klasės:
-
-| Vieta | Bootstrap klasės | Paskirtis |
-| --- | --- | --- |
-| Pagrindinis išdėstymas | `container`, `row`, `col-12`, `col-lg-*`, `col-xl-*` | Šoninė juosta ir turinys keičia stulpelių plotį pagal ekraną. |
-| Navigacija | `nav`, `nav-pills` | Meniu pateikiamas kaip Bootstrap navigacija. |
-| Galerija | `row-cols-*`, `g-3`, `card`, `h-100` | Nuotraukos išdėstomos vienodo aukščio kortelėmis. |
-| Lentelė | `table`, `table-hover`, `table-responsive` | Kainoraštis turi pažymimą eilutę ir slenka tik savo bloke. |
-| Forma | `form-control`, `form-select`, `btn` | Laukai ir mygtukai turi vienodą formą bei tinkamą aukštį. |
-
-`css/vendor/bootstrap-LICENSE.txt` yra Bootstrap MIT licencija. Nuosavas CSS failas tik papildo Bootstrap: nustato prekės ženklo spalvas, paveikslėlių aukštį, skritulinę diagramą ir smulkius telefono vaizdo pakeitimus.
-
-## Responsive design: keturi prietaisų dydžiai
-
-Bootstrap tinklelis yra „mobile first“: bazinės klasės taikomos telefonui, o papildomos klasės įsijungia nuo nurodyto pločio. Pavyzdžiui, pagrindinėje dalyje naudojama:
+## Responsive – 4 dydžiai
 
 ```html
 <aside class="col-12 col-lg-4 col-xl-3">…</aside>
 <main class="col-12 col-lg-8 col-xl-9">…</main>
 ```
 
-| Prietaisas | Plotis | Pagrindinis turinys | Galerija |
-| --- | ---: | --- | --- |
-| Telefonas | mažiau nei 576 px | `aside` ir `main` vienas po kitu | 1 kortelė eilutėje |
-| Planšetė | nuo 576 iki 991 px | `aside` ir `main` vienas po kitu | 2 kortelės eilutėje |
-| Nešiojamas kompiuteris | nuo 992 iki 1199 px | 4/12 pločio šoninė juosta ir 8/12 turinys | 3 kortelės eilutėje |
-| Didelis ekranas | nuo 1200 px | 3/12 pločio šoninė juosta ir 9/12 turinys | 4 kortelės eilutėje |
+| Prietaisas | Plotis | Išdėstymas | Galerija |
+| --- | --- | --- | --- |
+| Telefonas | iki 575 px | šoninė juosta virš turinio | 1 stulpelis |
+| Planšetė | 576–991 px | šoninė juosta virš turinio | 2 stulpeliai |
+| Nešiojamas kompiuteris | 992–1199 px | šoninė juosta šalia (4/12) | 3 stulpeliai |
+| Didelis ekranas | nuo 1200 px | šoninė juosta šalia (3/12) | 4 stulpeliai |
 
-Galerijos klasės tai aprašo vienoje eilutėje:
+Galerijai užtenka vienos eilutės:
 
 ```html
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">
 ```
 
-Papildomos `@media` taisyklės faile `css/style.css` pritaiko antraštės, meniu, vidinių paraščių ir nuotraukų dydį tiems patiems keturiems pločių lygiams. Mažesniame nei 576 px ekrane meniu pateikiamas vertikaliai, o formos mygtukai užima visą plotį.
+`style.css` dar yra `@media` taisyklės tiems patiems pločiams. Jos keičia antraštės dydį ir paraštes, o telefone meniu išdėsto vertikaliai ir mygtukus ištempia per visą plotį.
 
-## CSS3 taisyklės iš knygos
+## CSS3 technikos iš knygos „CSS Secrets“ (Lea Verou)
 
-Panaudotos trys Lea Verou knygos *CSS Secrets* technikos. Jos turi realią paskirtį svetainėje.
+### Juostuotas fonas
 
-### 1. Juostuotas pasiūlymo fonas
-
-Knygos „Striped backgrounds“ skyriuje aprašoma, kaip keliomis vienodoje vietoje sustojančiomis gradiento spalvomis sukurti juostas be paveikslėlio. Šioje svetainėje ji panaudota mėnesio pasiūlymo bloke:
+Mėnesio pasiūlymo blokas turi įstrižas juostas, padarytas tik su gradientu, be paveikslėlio:
 
 ```css
-.sidebar-box {
-    background: repeating-linear-gradient(
-        45deg,
-        #1b1610 0,
-        #1b1610 10px,
-        #292116 10px,
-        #292116 20px
-    );
-}
+background: repeating-linear-gradient(45deg, #1b1610 0, #1b1610 10px, #292116 10px, #292116 20px);
 ```
 
-`repeating-linear-gradient()` kartoja 20 px raštą, o 45° kampas sukuria įstrižas juostas. Fonas išlieka ryškus bet kokio dydžio ekrane ir nereikalauja papildomo vaizdo failo.
+### Skritulinė diagrama
 
-### 2. Paslaugų trukmių skritulinė diagrama
-
-Knygos „Simple pie charts“ skyrius parodo, kaip pusapskritimį ir pseudo-elementą galima naudoti procentiniam sektoriui piešti. Pagrindinio puslapio diagramoje lyginama 45 min. kirpimo ir 30 min. barzdos modeliavimo trukmė: 60 % ir 40 % iš 75 min.
+Pagrindiniame puslapyje diagrama rodo, kiek laiko užima kirpimas (45 min.) ir barzda (30 min.) iš 75 min. komplekso, t. y. 60 % ir 40 %. Apskritimas gaunamas su `border-radius: 50%`, viena pusė nudažoma gradientu, o `::before` pasukamas `rotate(.4turn)` ir taip suformuoja 40 % sektorių. `::before` spalvą paima per `background-color: inherit`.
 
 ```css
 .duration-pie {
@@ -83,7 +54,6 @@ Knygos „Simple pie charts“ skyrius parodo, kaip pusapskritimį ir pseudo-ele
     background-color: #c5a059;
     background-image: linear-gradient(to right, transparent 50%, #617b8c 0);
 }
-
 .duration-pie::before {
     background-color: inherit;
     transform-origin: left;
@@ -91,51 +61,24 @@ Knygos „Simple pie charts“ skyrius parodo, kaip pusapskritimį ir pseudo-ele
 }
 ```
 
-`border-radius: 50%` paverčia kvadratą apskritimu. Gradientas nudažo vieną pusę mėlynai, o `::before` pseudo-elementas su `rotate(.4turn)` suformuoja 40 % sektorių. `background-color: inherit` reiškia, kad pseudo-elementas paveldi auksinę spalvą iš `.duration-pie`; ją pašalinus diagramos vaizdas pasikeistų.
+### Poraštė apačioje (sticky footer)
 
-### 3. Poraštė ekrano apačioje
-
-Knygos „Sticky footers“ skyriuje naudojamas lankstusis išdėstymas, kad poraštė trumpame puslapyje būtų apačioje, tačiau ilgesnio turinio neuždengtų:
+Kai puslapyje mažai turinio, poraštė vis tiek būna lango apačioje:
 
 ```css
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
+body { display: flex; flex-direction: column; min-height: 100vh; }
 #layout-container { flex: 1; }
 ```
 
-`body` užima bent visą lango aukštį. `#layout-container` gauna likusią laisvą vietą, todėl `footer` nusikelia į apačią be `position: fixed` ir be fiksuoto aukščio skaičiavimo.
+## Iš pirmo PD
 
-## Ankstesnių darbų CSS pavyzdžiai
+Liko `!important` pavyzdys: `#layout-container .sidebar-box` nustato pilką spalvą, bet `.sidebar-box { color: #c5a059 !important; }` ją permuša.
 
-Išlaikyti pirmame darbe reikalauti pavyzdžiai:
+## Pastabos
 
-```css
-/* ID ir klasės konflikto laimėjimas */
-#layout-container .sidebar-box { color: #888; }
-.sidebar-box { color: #c5a059 !important; }
-```
-
-Be `!important` pasiūlymo tekstas būtų pilkas, nes ID selektorius yra specifiškesnis.
-
-## Patikrinimas
-
-Svetainė patikrinta „Microsoft Edge“ naršyklėje 12 pločių: 320, 375, 575, 576, 768, 991, 992, 1024, 1199, 1200, 1440 ir 1920 px. Kiekviename iš keturių puslapių tikrinta, ar:
-
-- puslapis neturi horizontalaus perpildymo;
-- Bootstrap CSS įkeltas iš vietinio failo;
-- šoninė juosta ir pagrindinis turinys nuo 992 px išdėstyti greta;
-- galerijoje pagal plotį rodomas 1, 2, 3 arba 4 kortelių stulpelis;
-- poraštė trumpame puslapyje lieka lango apačioje.
-
-Visos 48 patikros praėjo. Papildomai patikrinta, kad skritulinės diagramos pseudo-elementas iš tiesų paveldi auksinę spalvą ir yra pasuktas 0,4 apsisukimo.
-
-Trys galerijos nuotraukos įkeliamos iš „Unsplash“, todėl jų atsisiuntimui reikia interneto. Pačios svetainės išdėstymas ir Bootstrap CSS veikia lokaliai.
+Trys galerijos nuotraukos imamos iš Unsplash, joms reikia interneto.
 
 ## Šaltiniai
 
-- Lea Verou, *CSS Secrets* (O'Reilly, 2015): „Striped backgrounds“, p. 40–49; „Simple pie charts“, p. 114–117; „Sticky footers“, p. 288–291.
-- [Bootstrap 5.3 tinklelio dokumentacija](https://getbootstrap.com/docs/5.3/layout/grid/).
+- Lea Verou, *CSS Secrets*, O'Reilly, 2015
+- [Bootstrap dokumentacija](https://getbootstrap.com/docs/5.3/layout/grid/)

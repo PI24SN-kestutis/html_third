@@ -1,5 +1,3 @@
-/* Trečias praktinis darbas: Bootstrap tinklelis ir CSS Secrets technikos.
-   Bootstrap įkeliamas pirmas; čia aprašoma svetainės išvaizda. */
 * { box-sizing: border-box; }
 body {
     margin: 0;
@@ -7,7 +5,7 @@ body {
     line-height: 1.6;
     background: #1a1a1a;
     color: #e0e0e0;
-    /* CSS Secrets #41, p. 288–291: poraštė apačioje be fixed. */
+    /* sticky footer (CSS Secrets) */
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -34,11 +32,13 @@ nav { background: #242424; border-bottom: 1px solid #333; }
 .info-list, .styled-list { padding-left: 20px; }
 #layout-container .sidebar-box { color: #888; }
 .sidebar-box {
-    color: #c5a059 !important; /* Be !important laimėtų ID taisyklė. */
+    color: #c5a059 !important;
     margin-top: 24px;
     padding: 16px;
-    border-left: 4px solid #c5a059;
-    /* CSS Secrets #5, p. 40–49: įstrižos juostos be paveikslėlio. */
+    border: 1px solid #c5a059;
+    border-radius: 4px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, .7);
+    /* juostuotas fonas (CSS Secrets) */
     background: repeating-linear-gradient(45deg, #1b1610 0, #1b1610 10px, #292116 10px, #292116 20px);
 }
 .sidebar-box p { margin: 0; }
@@ -56,14 +56,13 @@ nav { background: #242424; border-bottom: 1px solid #333; }
 .radio-label, .checkbox-label { font-weight: normal !important; cursor: pointer; }
 .radio-label input, .checkbox-label input { accent-color: #c5a059; }
 .btn-submit, .btn-reset { min-height: 44px; padding: 12px 20px; margin-bottom: 8px; }
-/* CSS Secrets #14 taip pat pateikia prasmingą inherit pavyzdį žemiau. */
 .btn-submit { background: #c5a059; color: #111; font-weight: bold; }
 .btn-submit:hover { background: #ddba79; color: #111; }
 .btn-reset { background: #444; color: #fff; }
 .btn-reset:hover { background: #555; color: #fff; }
 .table-scroll:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #e7bd6d; outline-offset: 3px; }
 .duration-section { padding-top: 24px; border-top: 1px solid #444; }
-/* CSS Secrets #14, p. 114–117: 40 % sektorius su pusapskritimiu. */
+/* pie chart (CSS Secrets) */
 .duration-pie {
     width: 140px;
     height: 140px;
@@ -78,9 +77,9 @@ nav { background: #242424; border-bottom: 1px solid #333; }
     height: 100%;
     margin-left: 50%;
     border-radius: 0 100% 100% 0 / 50%;
-    background-color: inherit; /* Paveldi auksinę spalvą; pašalinus diagrama pasikeičia. */
+    background-color: inherit;
     transform-origin: left;
-    transform: rotate(.4turn); /* 0,4 × 360 = 144 laipsniai = 40 %. */
+    transform: rotate(.4turn); /* 40% */
 }
 .chart-legend { list-style: none; padding: 0; }
 .chart-legend li { margin-bottom: 8px; }
@@ -89,7 +88,7 @@ nav { background: #242424; border-bottom: 1px solid #333; }
 .beard-key { background: #617b8c; }
 #main-footer { flex-shrink: 0; background: #0d0d0d; color: #aaa; text-align: center; padding: 24px 16px; border-top: 1px solid #333; }
 #main-footer p { margin: 0; }
-/* 1. Telefonas: mažiau nei 576 px. Bootstrap klasės be priesagos. */
+/* telefonas */
 @media (max-width: 575.98px) {
     .logo-container { flex-direction: column; gap: 12px; text-align: center; }
     .header-text h1 { font-size: 1.6rem; }
@@ -98,15 +97,15 @@ nav { background: #242424; border-bottom: 1px solid #333; }
     .sidebar, .content-area { padding: 16px; }
     .btn-submit, .btn-reset { width: 100%; }
 }
-/* 2. Planšetė: nuo 576 px. Stulpelius valdo Bootstrap sm klasės. */
+/* planšetė */
 @media (min-width: 576px) {
     .content-area { padding: 24px; }
 }
-/* 3. Nešiojamas kompiuteris: nuo 992 px. Bootstrap lg klasės. */
+/* nešiojamas kompiuteris */
 @media (min-width: 992px) {
     .content-area { padding: 28px; }
 }
-/* 4. Didelis ekranas: nuo 1200 px. Bootstrap xl klasės. */
+/* didelis ekranas */
 @media (min-width: 1200px) {
     .header-text h1 { font-size: 2.5rem; }
     .gallery-item img { height: 210px; }
