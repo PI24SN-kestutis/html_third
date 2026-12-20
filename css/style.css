@@ -26,9 +26,12 @@ nav { background: #242424; border-bottom: 1px solid #333; }
 .nav-menu { justify-content: center; gap: 8px; padding: 12px; }
 .nav-menu li a { display: block; min-height: 44px; padding: 10px 16px; border-radius: 4px; color: #fff; text-decoration: none; font-weight: bold; font-size: .9rem; text-transform: uppercase; }
 .nav-menu a:hover, .nav-menu a.active { color: #111; background: #c5a059; }
-.sidebar, .content-area { min-width: 0; overflow-wrap: anywhere; padding: 20px; background: #242424; border: 1px solid #3d3d3d; border-radius: 6px; }
+.sidebar, .content-area { min-width: 0; overflow-wrap: anywhere; padding: 20px; }
+.content-area { background: #222; border: 1px solid #333; border-radius: 2px; }
+.sidebar { background: #121212; }
 .content-area h2 { font-size: 1.6rem; margin-bottom: 16px; }
 .sidebar h3, .content-area h3 { font-size: 1.2rem; }
+.sidebar h3 { color: #c5a059; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; }
 .info-list, .styled-list { padding-left: 20px; }
 #layout-container .sidebar-box { color: #888; }
 .sidebar-box {
@@ -47,9 +50,9 @@ nav { background: #242424; border-bottom: 1px solid #333; }
 .data-table th, .data-table td { padding: 12px; border: 1px solid #444; }
 .data-table th { background: #2e2418; color: #c5a059; }
 .gallery-grid { margin-top: 4px; }
-.gallery-item { min-width: 0; overflow: hidden; background: #1a1a1a; border-color: #444; }
+.gallery-item { min-width: 0; overflow: hidden; background: none; border: 0; border-radius: 0; }
 .gallery-item img { width: 100%; height: 190px; object-fit: cover; display: block; }
-.caption { margin: 0; padding: 12px; color: #c5a059; text-align: center; }
+.caption { margin: 0; padding: 8px 0 0; color: #bbb; font-size: .9rem; }
 .form-group { margin-bottom: 18px; }
 .form-group label, .label-heading { display: block; margin-bottom: 6px; font-weight: bold; }
 .form-control, .form-select { min-width: 0; min-height: 44px; font-family: inherit; }
